@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "home": "홈",
+    "hardware": "Hardware & Gear",
+    "language": "언어 설정",
+    "theme": "테마 전환",
+    "menu": "메뉴",
+    "languages": {
+      "ko": "한국어",
+      "en": "English",
+      "ja": "日本語"
+    }
+  },
+  "about": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "sections": {
+    "skills": "Skills & Stack",
+    "education": "Education",
+    "certifications": "Certifications",
+    "careers": "Careers",
+    "projects": "Projects",
+    "hardware": "Hardware & Gear"
+  },
+  "hardware": {
+    "title": "Hardware & Gear",
+    "subtitle": "개인 작업 장비, 홈 서버 및 주변기기 스펙 목록입니다.",
+    "backToPortfolio": "Back to Portfolio",
+    "tabs": {
+      "all": "전체 보기",
+      "system": "System Specs",
+      "overclocking": "Overclocking",
+      "server": "Server Specs",
+      "electronics": "Personal Electronics",
+      "peripherals": "Peripherals"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "hardwareLink": "Hardware & Gear",
+    "backToPortfolio": "Back to Portfolio"
+  }
+}

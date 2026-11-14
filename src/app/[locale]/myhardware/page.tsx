@@ -1,15 +1,31 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Sun, Moon, ArrowLeft, Terminal, BookOpen, ChevronRight } from "lucide-react";
-import { PORTFOLIO_DATA } from "@/data/portfolioData";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
+import {
+  Sun,
+  Moon,
+  ArrowLeft,
+  Terminal,
+  BookOpen,
+  ChevronRight,
+} from "lucide-react";
+import { getPortfolioData } from "@/data/portfolioData";
 import { HardwareSection } from "@/components/HardwareSection";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import type { Locale } from "@/i18n/routing";
 
 export default function MyHardwarePage() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const locale = useLocale() as Locale;
+  const tNav = useTranslations("nav");
+  const tHardware = useTranslations("hardware");
+  const tFooter = useTranslations("footer");
+
+  const portfolioData = getPortfolioData(locale);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -28,14 +44,14 @@ export default function MyHardwarePage() {
             className="flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
           >
             <ArrowLeft size={16} />
-            <span>Back to Portfolio</span>
+            <span>{tHardware("backToPortfolio")}</span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-              aria-label="Toggle Theme"
+              aria-label={tNav("theme")}
             >
               {theme === "dark" ? (
                 <Sun size={18} className="text-zinc-200" />
@@ -43,6 +59,7 @@ export default function MyHardwarePage() {
                 <Moon size={18} className="text-zinc-700" />
               )}
             </button>
+            <LanguageSwitcher />
           </div>
         </div>
       </header>
@@ -53,17 +70,17 @@ export default function MyHardwarePage() {
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-violet-600 dark:text-violet-400 font-semibold text-sm">
             <Terminal size={18} />
-            <span>Hardware & Gear</span>
+            <span>{tHardware("title")}</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-            My Hardware & Gear
+            {tHardware("title")}
           </h1>
-          {/* <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm md:text-base max-w-2xl">
-            장비 목록입니다.
-          </p> */}
+          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm md:text-base max-w-2xl">
+            {tHardware("subtitle")}
+          </p>
         </div>
 
-        {/* Hardware & Gear Cards Grid */}
+        {/* Hardware & Gear Cards Grid with Tabs */}
         <HardwareSection hideHeader />
       </main>
 
@@ -72,9 +89,8 @@ export default function MyHardwarePage() {
         <div className="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Left: Copyright & Social Links */}
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
-            <p>© 2026 {PORTFOLIO_DATA.name}. All rights reserved.</p>
+            <p>© 2026 {portfolioData.name}. {tFooter("rights")}</p>
             <div className="flex items-center gap-1 sm:border-l sm:border-zinc-300 sm:dark:border-zinc-700 sm:pl-3">
-              {/* GitHub */}
               <a
                 href="https://github.com/danielkim5216"
                 target="_blank"
@@ -91,7 +107,6 @@ export default function MyHardwarePage() {
                 </svg>
               </a>
 
-              {/* Blog */}
               <a
                 href="https://logistic216.tistory.com/"
                 target="_blank"
@@ -102,7 +117,6 @@ export default function MyHardwarePage() {
                 <BookOpen size={16} />
               </a>
 
-              {/* LinkedIn */}
               <a
                 href="https://www.linkedin.com/in/taegyeong-kim-082b35319/"
                 target="_blank"
@@ -122,8 +136,11 @@ export default function MyHardwarePage() {
             href="/"
             className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
           >
-            <span>Back to Portfolio</span>
-            <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+            <span>{tFooter("backToPortfolio")}</span>
+            <ChevronRight
+              size={14}
+              className="group-hover:translate-x-0.5 transition-transform"
+            />
           </Link>
         </div>
       </footer>

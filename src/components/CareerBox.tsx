@@ -24,14 +24,13 @@ export function CareerBox({
 }: CareerBoxProps) {
   return (
     <div className="p-6 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 space-y-2">
-      <div className="flex flex-row items-center w-full">
-        <div className="flex items-center gap-2 text-lg font-semibold">
-          {icon && <span>{icon}</span>}
-          <span>{name}</span>
+      <div className="flex items-start justify-between gap-3 w-full">
+        <div className="flex items-start gap-2 text-base sm:text-lg font-semibold min-w-0">
+          {icon && <span className="shrink-0 mt-0.5">{icon}</span>}
+          <span className="break-words">{name}</span>
         </div>
-        <div className="flex-1" />
         {links && (
-          <div className="flex flex-row items-center space-x-1.5">
+          <div className="flex flex-row items-center space-x-1.5 shrink-0">
             {links.map((value, index) => (
               <span key={index}>{value.icon}</span>
             ))}
@@ -42,7 +41,7 @@ export function CareerBox({
         {position} | {startDate} ~ {endDate}
       </p>
       {description && (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed break-words">
           {description}
         </p>
       )}

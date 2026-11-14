@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "home": "Home",
+    "hardware": "Hardware & Gear",
+    "language": "Language",
+    "theme": "Toggle Theme",
+    "menu": "Menu",
+    "languages": {
+      "ko": "한국어",
+      "en": "English",
+      "ja": "日本語"
+    }
+  },
+  "about": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "sections": {
+    "skills": "Skills & Stack",
+    "education": "Education",
+    "certifications": "Certifications",
+    "careers": "Careers",
+    "projects": "Projects",
+    "hardware": "Hardware & Gear"
+  },
+  "hardware": {
+    "title": "Hardware & Gear",
+    "subtitle": "Personal workstation, home server, and peripheral specifications.",
+    "backToPortfolio": "Back to Portfolio",
+    "tabs": {
+      "all": "All Specs",
+      "system": "System Specs",
+      "overclocking": "Overclocking",
+      "server": "Server Specs",
+      "electronics": "Personal Electronics",
+      "peripherals": "Peripherals"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "hardwareLink": "Hardware & Gear",
+    "backToPortfolio": "Back to Portfolio"
+  }
+}

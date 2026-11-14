@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "hardware": "Hardware & Gear",
+    "language": "言語設定",
+    "theme": "テーマ切替",
+    "menu": "メニュー",
+    "languages": {
+      "ko": "한국어",
+      "en": "English",
+      "ja": "日本語"
+    }
+  },
+  "about": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "sections": {
+    "skills": "Skills & Stack",
+    "education": "Education",
+    "certifications": "Certifications",
+    "careers": "Careers",
+    "projects": "Projects",
+    "hardware": "Hardware & Gear"
+  },
+  "hardware": {
+    "title": "Hardware & Gear",
+    "subtitle": "個人作業環境、ホームサーバー、および周辺機器のスペック一覧です。",
+    "backToPortfolio": "Back to Portfolio",
+    "tabs": {
+      "all": "すべて",
+      "system": "System Specs",
+      "overclocking": "Overclocking",
+      "server": "Server Specs",
+      "electronics": "Personal Electronics",
+      "peripherals": "Peripherals"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "hardwareLink": "Hardware & Gear",
+    "backToPortfolio": "Back to Portfolio"
+  }
+}
