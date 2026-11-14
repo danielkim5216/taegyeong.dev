@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+@keyframes fadeInUpSlow {
+  from {
+    opacity: 0;
+    transform: translateY(40px); 
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);   
+  }
+}
+
+/* About 순차 애니메이션 */
+.animate-fade-in-1 {
+  animation: fadeInUpSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-fade-in-2 {
+  opacity: 0;
+  animation: fadeInUpSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+.animate-fade-in-3 {
+  opacity: 0;
+  animation: fadeInUpSlow 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+/* ==========================================
+   스크롤 섹션: 아래서 위로 튀어나오며 등장
+   ========================================== */
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(40px); /* 평소엔 아래에 숨어있음 */
+}
+
+/* 스크롤 감지 시 About과 똑같은 애니메이션 실행 */
+.scroll-fade.visible {
+  animation: fadeInUpSlow 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
