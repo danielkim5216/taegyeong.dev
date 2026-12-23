@@ -13,7 +13,7 @@ export function CertificationBox({ name, issuer, date }: CertificationBoxProps) 
         <h3 className="font-semibold text-lg mb-1">{name}</h3>
         <p className="text-sm text-zinc-500 dark:text-zinc-400">{issuer}</p>
       </div>
-      <p className="text-xs font-medium text-violet-600 dark:text-violet-200 mt-4">{date}</p>
+      <p className="text-xs font-medium text-accent mt-4">{date}</p>
     </div>
   );
 }

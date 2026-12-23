@@ -118,6 +118,7 @@ const COMMON_SKILLS = {
     { name: "Cloudflare", iconSlug: "cloudflare" },
   ],
   server: [
+    { name: "Proxmox", iconSlug: "proxmox" },
     { name: "Ubuntu", iconSlug: "ubuntu" },
     { name: "Synology", iconSlug: "synology" },
     { name: "Nginx", iconSlug: "nginx" },

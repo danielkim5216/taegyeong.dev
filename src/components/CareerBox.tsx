@@ -37,7 +37,7 @@ export function CareerBox({
           </div>
         )}
       </div>
-      <p className="text-sm font-medium text-violet-600 dark:text-violet-200">
+      <p className="text-sm font-medium text-accent">
         {position} | {startDate} ~ {endDate}
       </p>
       {description && (

@@ -48,7 +48,7 @@ export function LanguageSwitcher() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-hidden focus:ring-2 focus:ring-violet-500/50"
+        className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-hidden focus:ring-2 focus:ring-accent/50"
         aria-label={t("menu")}
         aria-expanded={isOpen}
       >
@@ -69,7 +69,7 @@ export function LanguageSwitcher() {
               onClick={() => setIsOpen(false)}
               className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition-colors ${
                 pathname === "/"
-                  ? "bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 font-medium"
+                  ? "bg-accent/5 dark:bg-accent/10 text-accent font-medium"
                   : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70"
               }`}
             >
@@ -82,7 +82,7 @@ export function LanguageSwitcher() {
               onClick={() => setIsOpen(false)}
               className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition-colors ${
                 pathname === "/myhardware"
-                  ? "bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 font-medium"
+                  ? "bg-accent/5 dark:bg-accent/10 text-accent font-medium"
                   : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70"
               }`}
             >
@@ -110,7 +110,7 @@ export function LanguageSwitcher() {
                   onClick={() => handleLocaleChange(lang.code)}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-colors ${
                     isSelected
-                      ? "bg-violet-500/10 text-violet-600 dark:text-violet-400 font-medium"
+                      ? "bg-accent/10 text-accent font-medium"
                       : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70"
                   }`}
                 >
@@ -120,7 +120,7 @@ export function LanguageSwitcher() {
                       ({lang.code})
                     </span>
                   </span>
-                  {isSelected && <Check size={15} className="text-violet-500" />}
+                  {isSelected && <Check size={15} className="text-accent" />}
                 </button>
               );
             })}

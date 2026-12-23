@@ -2,15 +2,6 @@
 
 import React, { useState } from "react";
 import {
-  Cpu,
-  Server,
-  Zap,
-  Smartphone,
-  Sliders,
-  Layers,
-  type LucideIcon,
-} from "lucide-react";
-import {
   HARDWARE_CATEGORIES,
   type HardwareCategory,
   type HardwareTabId,
@@ -24,14 +15,6 @@ interface HardwareSectionProps {
 
 type TabKey = "all" | HardwareTabId;
 
-const CATEGORY_ICONS: Record<HardwareTabId, LucideIcon> = {
-  system: Cpu,
-  overclocking: Zap,
-  server: Server,
-  electronics: Smartphone,
-  peripherals: Sliders,
-};
-
 export function HardwareSection({
   className = "",
   enableScrollFade = false,
@@ -39,13 +22,13 @@ export function HardwareSection({
 }: HardwareSectionProps) {
   const [activeTab, setActiveTab] = useState<TabKey>("all");
 
-  const tabList: { id: TabKey; label: string; icon: LucideIcon }[] = [
-    { id: "all", label: "All", icon: Layers },
-    { id: "system", label: "System Specs", icon: Cpu },
-    { id: "overclocking", label: "Overclocking", icon: Zap },
-    { id: "server", label: "Server Specs", icon: Server },
-    { id: "electronics", label: "Personal Electronics", icon: Smartphone },
-    { id: "peripherals", label: "Peripherals", icon: Sliders },
+  const tabList: { id: TabKey; label: string }[] = [
+    { id: "all", label: "All" },
+    { id: "system", label: "System Specs" },
+    { id: "overclocking", label: "Overclocking" },
+    { id: "server", label: "Server Specs" },
+    { id: "electronics", label: "Personal Electronics" },
+    { id: "peripherals", label: "Peripherals" },
   ];
 
   const filteredCategories: HardwareCategory[] =
@@ -61,11 +44,8 @@ export function HardwareSection({
       {/* Section Title */}
       {!hideHeader && (
         <div className="space-y-1">
-          <h2 className="text-2xl font-bold flex items-center gap-2.5 leading-none">
-            <span className="inline-flex items-center justify-center w-7 h-7 shrink-0">
-              <Cpu size={22} className="text-violet-500/75 dark:text-violet-400/75" />
-            </span>
-            <span>Hardware & Gear</span>
+          <h2 className="text-2xl font-bold leading-none">
+            Hardware & Gear
           </h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Workstation, home server, and peripheral specifications.
@@ -76,7 +56,6 @@ export function HardwareSection({
       {/* 5가지 탭 버튼 목록 */}
       <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-none">
         {tabList.map((tab) => {
-          const Icon = tab.icon;
           const isActive = activeTab === tab.id;
 
           return (
@@ -84,14 +63,13 @@ export function HardwareSection({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all shrink-0 ${
+              className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all shrink-0 ${
                 isActive
-                  ? "bg-violet-600 text-white shadow-xs dark:bg-violet-500"
+                  ? "bg-accent text-accent-foreground shadow-xs"
                   : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:text-zinc-400 dark:hover:bg-zinc-800"
               }`}
             >
-              <Icon size={14} className="shrink-0" />
-              <span>{tab.label}</span>
+              {tab.label}
             </button>
           );
         })}
@@ -105,20 +83,14 @@ export function HardwareSection({
             : "grid-cols-1 md:grid-cols-2 lg:grid-cols-2"
         }`}
       >
-        {filteredCategories.map((card) => {
-          const CardIcon = CATEGORY_ICONS[card.id] || Cpu;
-
-          return (
+        {filteredCategories.map((card) => (
             <div
               key={card.id}
               className="p-6 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 space-y-4 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-200"
             >
               {/* Category Header */}
-              <h3 className="flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-zinc-100 pb-3 border-b border-zinc-200/80 dark:border-zinc-800/80">
-                <span className="text-violet-600 dark:text-violet-400 inline-flex items-center justify-center shrink-0">
-                  <CardIcon size={18} />
-                </span>
-                <span>{card.title}</span>
+              <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 pb-3 border-b border-zinc-200/80 dark:border-zinc-800/80">
+                {card.title}
               </h3>
 
               {/* Hardware List */}
@@ -138,8 +110,7 @@ export function HardwareSection({
                 ))}
               </ul>
             </div>
-          );
-        })}
+        ))}
       </div>
     </section>
   );

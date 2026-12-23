@@ -8,7 +8,6 @@ import {
   Sun,
   Moon,
   ArrowLeft,
-  Terminal,
   BookOpen,
   ChevronRight,
 } from "lucide-react";
@@ -41,7 +40,7 @@ export default function MyHardwarePage() {
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
+            className="flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-accent transition-colors"
           >
             <ArrowLeft size={16} />
             <span>{tHardware("backToPortfolio")}</span>
@@ -68,10 +67,6 @@ export default function MyHardwarePage() {
       <main className="max-w-4xl mx-auto px-6 py-12 space-y-10 pb-24">
         {/* Title Header */}
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-violet-600 dark:text-violet-400 font-semibold text-sm">
-            <Terminal size={18} />
-            <span>{tHardware("title")}</span>
-          </div>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
             {tHardware("title")}
           </h1>

@@ -75,7 +75,7 @@ export default function Portfolio() {
       {/* Navigation */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-[#1A1A1A]/70 border-b border-zinc-200 dark:border-zinc-800">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="font-bold text-lg tracking-tight hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
+          <Link href="/" className="font-bold text-lg tracking-tight hover:text-accent transition-colors">
             {portfolioData.name}
           </Link>
           <div className="flex items-center gap-1.5 sm:gap-2">
@@ -102,7 +102,7 @@ export default function Portfolio() {
           id="about"
           className="min-h-[calc(100vh-4rem)] flex flex-col justify-center py-12 space-y-6"
         >
-          <div className="flex items-center gap-2 text-violet-500 dark:text-violet-400 font-semibold text-sm animate-fade-in-1">
+          <div className="flex items-center gap-2 text-accent font-semibold text-sm animate-fade-in-1">
             <Terminal size={18} />
             <span>{portfolioData.title}</span>
           </div>
@@ -168,7 +168,7 @@ export default function Portfolio() {
             <span className="inline-flex items-center justify-center w-7 h-7 shrink-0">
               <GraduationCap
                 size={25}
-                className="text-violet-500/75 dark:text-violet-400/75"
+                className="text-accent/75"
               />
             </span>
             <span>{tSections("education")}</span>
@@ -193,7 +193,7 @@ export default function Portfolio() {
             <span className="inline-flex items-center justify-center w-7 h-7 shrink-0">
               <Award
                 size={22}
-                className="text-violet-500/75 dark:text-violet-400/75"
+                className="text-accent/75"
               />
             </span>
             <span>{tSections("certifications")}</span>
@@ -216,7 +216,7 @@ export default function Portfolio() {
             <span className="inline-flex items-center justify-center w-7 h-7 shrink-0">
               <Briefcase
                 size={20}
-                className="text-violet-500/75 dark:text-violet-400/75"
+                className="text-accent/75"
               />
             </span>
             <span>{tSections("careers")}</span>
@@ -241,7 +241,7 @@ export default function Portfolio() {
             <span className="inline-flex items-center justify-center w-7 h-7 shrink-0">
               <Server
                 size={19}
-                className="text-violet-500/75 dark:text-violet-400/75"
+                className="text-accent/75"
               />
             </span>
             <span>{tSections("projects")}</span>

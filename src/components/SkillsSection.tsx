@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import {
+  siProxmox,
   siTypescript,
   siPython,
   siCplusplus,
@@ -55,6 +56,7 @@ const SIMPLE_ICONS_MAP: Record<string, SimpleIcon> = {
   cplusplus: siCplusplus,
   nextdotjs: siNextdotjs,
   react: siReact,
+  proxmox: siProxmox,
   nestjs: siNestjs,
   tailwindcss: siTailwindcss,
   mariadb: siMariadb,
@@ -85,7 +87,7 @@ export function SkillsSection({ categories }: SkillsSectionProps) {
       <div className="space-y-2">
         <h2 className="text-2xl font-bold flex items-center gap-2.5 leading-none">
           <span className="inline-flex items-center justify-center w-7 h-7 shrink-0">
-            <Code2 size={24} className="text-violet-500/75 dark:text-violet-400/75" />
+            <Code2 size={24} className="text-accent/75" />
           </span>
           <span>{t("skills")}</span>
         </h2>
@@ -104,7 +106,7 @@ export function SkillsSection({ categories }: SkillsSectionProps) {
               {/* Category Header */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5 text-base md:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-                  <CategoryIcon className="w-4 h-4 text-violet-500 dark:text-violet-400" />
+                  <CategoryIcon className="w-4 h-4 text-accent" />
                   <span>{category.title}</span>
                 </div>
               </div>
